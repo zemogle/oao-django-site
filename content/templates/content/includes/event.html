@@ -1,0 +1,9 @@
+<article class="event-card">
+  {% if event.image_url %}<img src="{{ event.image_url }}" alt="" loading="lazy">{% endif %}
+  <h3>{{ event.name }}</h3>
+  <p class="event-card__meta">{{ event.start_date|slice:":10" }}{% if event.end_date %} to {{ event.end_date|slice:":10" }}{% endif %}</p>
+  <p class="event-card__place">{{ event.city }}{% if event.city and event.country %}, {% endif %}{{ event.country }}{% if event.location %} &middot; {{ event.location }}{% endif %}</p>
+  {% if event.categories %}<p class="event-card__categories">{{ event.categories|join:", " }}</p>{% endif %}
+  {% if event.description %}<p>{{ event.description }}</p>{% endif %}
+  {% if event.website %}<a href="{{ event.website }}" target="_blank" rel="noopener noreferrer">Event website</a>{% endif %}
+</article>

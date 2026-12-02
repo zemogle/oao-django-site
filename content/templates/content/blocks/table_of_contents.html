@@ -1,0 +1,10 @@
+{% if entries %}
+<details class="table-of-contents" open>
+  <summary>Content</summary>
+  <ul>
+    {% for entry in entries %}
+      <li><a href="#{{ entry.anchor }}">{{ entry.label }}</a></li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}

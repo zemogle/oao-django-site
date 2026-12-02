@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+{% block content %}
+  {% include "content/includes/hero.html" %}
+
+  <div class="page-body">
+    <section class="event-registration" id="register-event">
+      {% if submitted %}
+        <div class="notice notice--success" role="status">
+          <h2>Thank you for submitting your event.</h2>
+          <p>Our team will review it soon. If approved, it will be listed, and we'll notify you of any updates.</p>
+        </div>
+      {% else %}
+        <h2>Register your event</h2>
+        {% if form_error %}
+          <div class="notice notice--error" role="alert"><p>{{ form_error }}</p></div>
+        {% endif %}
+        <form method="post" enctype="multipart/form-data" class="event-registration__form">
+          {% csrf_token %}
+          {% for error in form.non_field_errors %}
+            <p class="error" role="alert">{{ error }}</p>
+          {% endfor %}
+          {% for field in form %}
+            {% if field.is_hidden %}
+              {{ field }}
+            {% else %}
+              <fieldset class="event-registration__field">
+                <label for="{{ field.id_for_label }}">
+                  {{ field.label }}{% if field.field.required %} <span aria-hidden="true">*</span>{% endif %}
+                </label>
+                {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+                {{ field }}
+                {% for error in field.errors %}
+                  <p class="error">{{ error }}</p>
+                {% endfor %}
+              </fieldset>
+            {% endif %}
+          {% endfor %}
+          <button type="submit">Submit my event</button>
+        </form>
+      {% endif %}
+    </section>
+
+    {% include_block page.body %}
+  </div>
+{% endblock %}

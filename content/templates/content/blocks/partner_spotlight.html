@@ -1,0 +1,16 @@
+<section class="partner-spotlight partner-spotlight--{{ value.card_side }}">
+  <div class="partner-spotlight__card partner-spotlight__card--{{ value.card_theme }}">
+    <h3>{{ value.title }}</h3>
+    <p>{{ value.text }}</p>
+    {% if value.logo %}
+      <div class="partner-spotlight__logo">
+        {% if value.logo_link %}<a href="{{ value.logo_link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ value.logo_link_label|default:value.title }}">{% endif %}
+        <img src="{{ value.logo.file.url }}" alt="{{ value.logo_alt }}">
+        {% if value.logo_link %}</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+  {% if value.photo %}
+    <figure class="partner-spotlight__photo"><img src="{{ value.photo.file.url }}" alt="{{ value.photo_alt }}"></figure>
+  {% endif %}
+</section>

@@ -1,0 +1,10 @@
+<section class="schedule">
+  <h2>{{ schedule.title }}</h2>
+  <p>{{ schedule.text }}</p>
+  <div class="schedule__gallery">
+    {% for src in schedule.images %}<img src="{{ src }}" alt="">{% endfor %}
+  </div>
+  {% if schedule.link_href and schedule.link_label %}
+    <a class="button" href="{{ schedule.link_href }}">{{ schedule.link_label }}</a>
+  {% endif %}
+</section>

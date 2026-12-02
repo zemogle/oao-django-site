@@ -1,0 +1,12 @@
+<section class="idea-cards"{% if value.anchor_id %} id="{{ value.anchor_id }}"{% endif %}>
+  <h2>{{ value.heading }}</h2>
+  {% if value.intro %}<div class="prose">{{ value.intro }}</div>{% endif %}
+  <div class="idea-cards__grid">
+    {% for idea in value.ideas %}
+      <article class="idea-card">
+        <h3>{{ idea.title }}</h3>
+        <p>{{ idea.description }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>

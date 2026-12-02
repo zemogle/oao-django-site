@@ -1,0 +1,13 @@
+<section class="faq"{% if value.anchor_id %} id="{{ value.anchor_id }}"{% endif %}>
+  {% if value.heading %}<h2>{{ value.heading }}</h2>{% endif %}
+  <ul>
+    {% for entry in value.entries %}
+      <li class="faq__item">
+        <details open>
+          <summary>{{ entry.question }}</summary>
+          <div class="prose">{{ entry.answer|safe }}</div>
+        </details>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

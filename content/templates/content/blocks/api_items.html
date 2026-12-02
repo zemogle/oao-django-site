@@ -1,0 +1,13 @@
+{% for item in item_views %}
+  {% if item.kind == "card" %}
+    {% include "content/includes/card.html" with card=item.data %}
+  {% elif item.kind == "parallax" %}
+    {% include "content/includes/parallax.html" with parallax=item.data %}
+  {% elif item.kind == "image_link" %}
+    {% include "content/includes/image_link.html" with banner=item.data %}
+  {% elif item.kind == "playlist" %}
+    <section class="youtube-playlist">{% include "content/includes/playlist.html" with videos=item.data.videos %}</section>
+  {% elif item.kind == "schedule" %}
+    {% include "content/includes/schedule.html" with schedule=item.data %}
+  {% endif %}
+{% endfor %}

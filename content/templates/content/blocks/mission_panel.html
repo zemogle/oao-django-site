@@ -1,0 +1,8 @@
+<section class="mission-panel">
+  {% for item in value.items %}
+    <div class="mission-panel__item">
+      <h2>{{ item.title }}</h2>
+      <p>{{ item.text }}</p>
+    </div>
+  {% endfor %}
+</section>

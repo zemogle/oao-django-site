@@ -1,0 +1,10 @@
+<div class="playlist">
+  {% for video in videos %}
+    <a class="playlist__item" href="https://www.youtube.com/watch?v={{ video.id }}" target="_blank" rel="noopener noreferrer">
+      {% if video.thumbnail %}<img src="{{ video.thumbnail }}" alt="" width="120" height="90">{% endif %}
+      <span>{{ video.title }}</span>
+    </a>
+  {% empty %}
+    <p>No videos available right now.</p>
+  {% endfor %}
+</div>

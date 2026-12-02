@@ -1,0 +1,14 @@
+<section class="resource-carousel">
+  <h3 class="{{ style.color }}">{{ style.label }}</h3>
+  <div class="resource-carousel__items {{ style.background }}">
+    {% for resource in value.resources %}
+      <article class="resource-card">
+        {% if resource.image %}<img src="{{ resource.image.file.url }}" alt="">{% endif %}
+        <h4>{{ resource.title }}</h4>
+        <p>{{ resource.resource_type }} &middot; {{ resource.access }}</p>
+        {% if resource.description %}<p>{{ resource.description }}</p>{% endif %}
+        <a href="{{ resource.link }}" target="_blank" rel="noopener noreferrer">Open resource</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>

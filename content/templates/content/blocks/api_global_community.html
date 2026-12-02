@@ -1,0 +1,11 @@
+<section class="global-community">
+  <h2>{{ value.heading }}</h2>
+  {% if value.text %}<p>{{ value.text }}</p>{% endif %}
+  <div class="global-community__grid">
+    {% for tile in tiles %}
+      <a class="global-community__tile" href="{{ tile.url }}" aria-label="{{ tile.alt }}">
+        <img src="{{ tile.src }}" alt="{{ tile.alt }}" loading="lazy">
+      </a>
+    {% endfor %}
+  </div>
+</section>

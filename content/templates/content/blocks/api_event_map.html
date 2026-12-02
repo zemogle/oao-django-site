@@ -1,0 +1,11 @@
+<section class="events-map">
+  {# Coordinates are embedded for the map widget (ported in phase 2). The list is readable without JavaScript. #}
+  <div class="events-map__canvas" data-events="{{ events|length }}"></div>
+  <ul class="events-map__list">
+    {% for event in events %}
+      <li>{{ event.name }} ({{ event.country }}, {{ event.start_date|slice:":10" }}) &middot; {{ event.lat }}, {{ event.lng }}</li>
+    {% empty %}
+      <li>No events are published for this year yet.</li>
+    {% endfor %}
+  </ul>
+</section>

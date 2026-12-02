@@ -1,0 +1,11 @@
+<section class="committee"{% if value.anchor_id %} id="{{ value.anchor_id }}"{% endif %}>
+  <h2>{{ value.heading }}</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Organisation</th></tr></thead>
+    <tbody>
+      {% for member in value.members %}
+        <tr><th scope="row">{{ member.name }}</th><td>{{ member.organisation }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>

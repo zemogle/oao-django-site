@@ -1,0 +1,8 @@
+<section class="background-image">
+  <figure>
+    <img src="{{ value.image.file.url }}" alt="">
+    {% if value.caption %}<figcaption>{{ value.caption }}</figcaption>{% endif %}
+  </figure>
+  {% if value.title %}<h2>{{ value.title }}</h2>{% endif %}
+  {% if value.text %}<p>{{ value.text }}</p>{% endif %}
+</section>

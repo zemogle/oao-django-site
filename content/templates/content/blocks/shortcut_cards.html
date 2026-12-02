@@ -1,0 +1,8 @@
+<section class="shortcut-cards">
+  {% for item in value.items %}
+    <a class="shortcut-card {{ item.background }}" href="{{ item.link.href }}">
+      <h3>{{ item.title }}</h3>
+      {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+    </a>
+  {% endfor %}
+</section>

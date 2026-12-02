@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+{% block content %}
+  {% include "content/includes/hero.html" %}
+
+  <div class="page-body">
+    {% include_block page.body %}
+
+    {% if not page.body and page.get_children %}
+      <ul class="section-children">
+        {% for child in page.get_children %}
+          {% if child.live %}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{% endif %}
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+{% endblock %}

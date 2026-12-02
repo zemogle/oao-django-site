@@ -1,0 +1,8 @@
+<section class="world-regions" aria-labelledby="world-regions">
+  <h2 id="world-regions">{{ value.heading }}</h2>
+  <ul class="world-regions__list">
+    {% for region in value.regions %}
+      <li><a class="button button--dark" href="/nocs-network/{{ region.slug }}/">{{ region.name }}</a></li>
+    {% endfor %}
+  </ul>
+</section>

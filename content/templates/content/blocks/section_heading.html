@@ -1,0 +1,4 @@
+<section class="section-heading"{% if value.anchor_id %} id="{{ value.anchor_id }}"{% endif %}>
+  <h2>{{ value.heading }}</h2>
+  {% if value.text %}<div class="prose">{{ value.text }}</div>{% endif %}
+</section>

@@ -1,0 +1,12 @@
+<section class="image-card-grid">
+  {% if value.heading %}<h2>{{ value.heading }}</h2>{% endif %}
+  {% if value.description %}<p>{{ value.description }}</p>{% endif %}
+  <div class="image-card-grid__items">
+    {% for item in value.items %}
+      <a class="image-card" href="{{ item.link.href|default:'#' }}"{% if item.link.href %} target="{{ item.link.target }}"{% endif %}>
+        <img src="{{ item.image.file.url }}" alt="{{ item.alt_text|default:item.title }}">
+        {% if not item.hide_title %}<span class="image-card__title">{{ item.title }}</span>{% else %}<span class="sr-only">{{ item.title }}</span>{% endif %}
+      </a>
+    {% endfor %}
+  </div>
+</section>

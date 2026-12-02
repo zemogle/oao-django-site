@@ -1,0 +1,50 @@
+<section class="events-listing"{% if value.anchor_id %} id="{{ value.anchor_id }}"{% endif %}>
+  <h2>{{ value.heading }}</h2>
+
+  <form method="get" class="events-filters">
+    <label>Country
+      <select name="country">
+        <option value="">All countries</option>
+        {% for country in countries %}
+          <option value="{{ country }}"{% if country == filters.country %} selected{% endif %}>{{ country }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Category
+      <select name="categories" multiple>
+        {% for category in categories %}
+          <option value="{{ category.id }}"{% if category.id|stringformat:"s" in filters.categories %} selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Location of event
+      <select name="event_type">
+        <option value="">Any</option>
+        {% for value_, label in event_type_options %}
+          <option value="{{ value_ }}"{% if value_ == filters.event_type %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">Filter</button>
+  </form>
+
+  <div class="event-grid">
+    {% for event in events %}
+      {% include "content/includes/event.html" with event=event %}
+    {% empty %}
+      <p>Not found information about available events</p>
+    {% endfor %}
+  </div>
+
+  {% if total_pages > 1 %}
+    <nav aria-label="Events pagination">
+      <ul class="pagination">
+        {% if prev_url %}<li><a href="{{ prev_url }}#eventsList">Prev</a></li>{% endif %}
+        {% for link in page_links %}
+          <li><a href="{{ link.url }}#eventsList"{% if link.current %} aria-current="page"{% endif %}>{{ link.number }}</a></li>
+        {% endfor %}
+        {% if next_url %}<li><a href="{{ next_url }}#eventsList">Next</a></li>{% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+</section>

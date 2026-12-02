@@ -1,0 +1,11 @@
+<section class="info-card">
+  <h2>{{ value.heading }}</h2>
+  {% if value.subheading %}<p>{{ value.subheading }}</p>{% endif %}
+  {% if value.text %}<div class="prose">{{ value.text }}</div>{% endif %}
+  {% for item in value.emails %}
+    <div class="info-card__email">
+      <p class="info-card__label">{{ item.label }}</p>
+      <a href="mailto:{{ item.email.email }}">{{ item.email.email }}</a>
+    </div>
+  {% endfor %}
+</section>

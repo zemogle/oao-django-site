@@ -1,0 +1,17 @@
+{% if activities %}
+<section class="activities"{% if value.anchor_id %} id="{{ value.anchor_id }}"{% endif %}>
+  <h3>{{ value.heading }}</h3>
+  <div class="activities__grid">
+    {% for activity in activities %}
+      <article class="activity-card">
+        {% if activity.url_img %}<img src="{{ activity.url_img }}" alt="" loading="lazy">{% endif %}
+        <h4>{{ activity.title }}</h4>
+        <div class="prose">{{ activity.description|safe }}</div>
+        {% if activity.link_url and activity.link_label %}
+          <a class="button" href="{{ activity.link_url }}" target="{{ activity.link_target|default:'_self' }}">{{ activity.link_label }}</a>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

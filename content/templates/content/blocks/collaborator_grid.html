@@ -1,0 +1,13 @@
+<section class="collaborator-grid">
+  <h2>{{ value.heading }}</h2>
+  {% if value.text %}<p>{{ value.text }}</p>{% endif %}
+  <div class="collaborator-grid__items">
+    {% for collaborator in value.collaborators %}
+      <a class="collaborator-card {{ collaborator.card_colour }}" href="{{ collaborator.url }}" target="_blank" rel="noopener noreferrer">
+        {% if collaborator.logo %}<img src="{{ collaborator.logo.file.url }}" alt="{{ collaborator.logo_alt|default:collaborator.name }}">{% endif %}
+        <h3>{{ collaborator.name }}</h3>
+        <p>{{ collaborator.description }}</p>
+      </a>
+    {% endfor %}
+  </div>
+</section>

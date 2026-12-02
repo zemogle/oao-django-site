@@ -1,0 +1,11 @@
+<section class="parallax parallax--{{ parallax.size }}" style="background-image: url('{{ parallax.image_url }}')" aria-label="{{ parallax.title }}">
+  <div class="parallax__content">
+    <h2>{{ parallax.title }}</h2>
+    {% if parallax.subtitle %}<h3>{{ parallax.subtitle }}</h3>{% endif %}
+    {% if parallax.link_href and parallax.link_label %}
+      <a class="button button--outline" href="{{ parallax.link_href }}">{{ parallax.link_label }}</a>
+    {% endif %}
+  </div>
+  {% if parallax.caption %}<figcaption class="parallax__caption">{{ parallax.caption }}</figcaption>{% endif %}
+  {% if parallax.show_animation %}<div class="comets" aria-hidden="true"></div>{% endif %}
+</section>

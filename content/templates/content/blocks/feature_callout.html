@@ -1,0 +1,11 @@
+<section class="feature-callout feature-callout--{{ value.theme }}{% if value.animated %} feature-callout--animated{% endif %}">
+  {% if value.animated %}<div class="stars" aria-hidden="true"></div><div class="comets" aria-hidden="true"></div>{% endif %}
+  {% if value.image %}<img src="{{ value.image.file.url }}" alt="{{ value.image_alt }}">{% endif %}
+  <div class="feature-callout__text">
+    <h3>{{ value.heading }}</h3>
+    {% if value.text %}<p>{{ value.text }}</p>{% endif %}
+    {% if value.link.href and value.link.label %}
+      <a class="button" href="{{ value.link.href }}" target="{{ value.link.target }}">{{ value.link.label }}</a>
+    {% endif %}
+  </div>
+</section>

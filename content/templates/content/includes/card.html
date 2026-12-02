@@ -1,0 +1,16 @@
+{% load oao_tags %}
+<section class="content-card content-card--{{ card.card_type }}{% if card.full_width %} content-card--full{% endif %}{% if card.two_columns %} content-card--two-columns{% endif %}"{% if card.anchor %} id="{{ card.anchor }}"{% endif %}>
+  <div class="content-card__text">
+    {% if card.title %}<h2>{{ card.title }}</h2>{% endif %}
+    {% if card.html %}<div class="prose">{{ card.html|year_tokens|safe }}</div>{% endif %}
+    {% if card.link_href and card.link_label %}
+      <a class="button" href="{{ card.link_href }}" target="{{ card.link_target }}">{{ card.link_label }}</a>
+    {% endif %}
+  </div>
+  {% if card.image_url %}
+    <figure class="content-card__image">
+      <img src="{{ card.image_url }}" alt="{{ card.image_alt }}">
+      {% if card.image_caption %}<figcaption>{{ card.image_caption }}</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+</section>

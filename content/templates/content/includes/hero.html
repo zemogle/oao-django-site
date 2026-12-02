@@ -1,0 +1,22 @@
+<section class="hero">
+  {% if hero.image_url %}
+    <figure class="hero__image">
+      <img src="{{ hero.image_url }}" alt="{{ hero.image_alt }}">
+      {% if hero.caption %}<figcaption class="hero__caption">{{ hero.caption }}</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+  <div class="hero__content">
+    <h1>{{ hero.title }}</h1>
+    {% if hero.subtitle %}<h2 class="hero__subtitle">{{ hero.subtitle }}</h2>{% endif %}
+    {% if page.button_label %}<a class="button" href="{{ page.button_url }}">{{ page.button_label }}</a>{% endif %}
+  </div>
+  {% if breadcrumbs %}
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        {% for crumb in breadcrumbs %}
+          <li>{% if crumb.href %}<a href="{{ crumb.href }}">{{ crumb.label }}</a>{% else %}<span>{{ crumb.label }}</span>{% endif %}</li>
+        {% endfor %}
+      </ol>
+    </nav>
+  {% endif %}
+</section>

@@ -1,0 +1,39 @@
+# Legacy site images that API content still links to (relative /images/ paths).
+# Used by tools/fetch_live_assets.py. Regenerate after API content changes.
+/images/100hours/100-27.png
+/images/100hours/100HoursMAPBanner.png
+/images/100hours/AstronomyBoxPoster.png
+/images/100hours/banner-planetarium.jpg
+/images/about/team/Makiko.png
+/images/about/team/Miho.png
+/images/about/team/cintia.png
+/images/about/team/drnaomi.png
+/images/about/team/kelly.jpeg
+/images/astronomy-outreach-map/EventsBanner.png
+/images/astronomy-outreach-map/EventsBannerMobil.png
+/images/global-community/nocs.png
+/images/global-programs/100-hours/background.jpg
+/images/global-programs/dark-and-quiet-skies/dark-and-quiet-skyes.jpg
+/images/global-programs/dark-and-quiet-skies/dark-skies-bg.jpg
+/images/global-programs/dark-and-quiet-skies/global-night.jpg
+/images/global-programs/dark-and-quiet-skies/image02.jpg
+/images/global-programs/women-in-astronomy/background.jpg
+/images/global-programs/women-in-astronomy/women-and-girls-mobile-2026.png
+/images/global-programs/women-in-astronomy/women-girls-banner-2026.png
+/images/home/100 Hours of Astronomy-Turkey-Saadet Manaz.png
+/images/home/AU100 Flagship Event-Brussels-April2019.png
+/images/home/parallax-bg.jpg
+/images/inclusive/05_Tamilnadu_1.jpg
+/images/inclusive/NOCPalestine1.jpeg
+/images/inclusive/inclusive13.webp
+/images/inclusive/inclusive8.webp
+/images/inclusive/kin.png
+/images/outreach/Pathways-new.png
+/images/outreach/SpaceScoop.jpeg
+/images/outreach/nexworlds.png
+/images/rules-to-name-a-star/NameAstar-1.jpeg
+/images/rules-to-name-a-star/NameAstar-6-A.jpeg
+/images/rules-to-name-a-star/NameAstar-6-B.jpeg
+/images/rules-to-name-a-star/NameAstar8.jpeg
+/images/rules-to-name-a-star/NameStarsCatalog.png
+/images/rules-to-name-a-star/i-name-a-star.png

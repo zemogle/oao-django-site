@@ -1,0 +1,14 @@
+<section class="team"{% if value.anchor_id %} id="{{ value.anchor_id }}"{% endif %}>
+  <h2>{{ value.heading }}</h2>
+  {% if value.text %}<p>{{ value.text }}</p>{% endif %}
+  <div class="team__grid">
+    {% for member in members %}
+      <article class="team-card">
+        {% if member.image %}<img src="{{ member.image }}" alt="{{ member.name }}" loading="lazy">{% endif %}
+        <h3>{{ member.name }}</h3>
+        <p>{{ member.role }}</p>
+        <p>{{ member.description }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>

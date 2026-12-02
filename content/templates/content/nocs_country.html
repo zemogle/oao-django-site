@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load oao_tags %}
+{% block content %}
+  {% include "content/includes/hero.html" %}
+
+  <div class="page-body">
+    <section class="country">
+      <h2>{{ country.name }}</h2>
+      <div class="country__intro">
+        <p>{{ country.description|default:"Information not available" }}</p>
+        {% if country.logo_url %}<img src="{{ country.logo_url }}" alt="Logo {{ country.name }}">{% endif %}
+      </div>
+    </section>
+
+    {% if country.current_members %}
+      <section>
+        <h2>National Outreach Coordinators of {{ country.name }}</h2>
+        <div class="member-grid">
+          {% for member in country.current_members %}
+            <article>
+              {% if member.image_url %}<img src="{{ member.image_url }}" alt="{{ member.name }}">{% endif %}
+              <h3>{{ member.name }}</h3>
+              <p>{{ member.role }}</p>
+              <p>{{ member.affiliation }}</p>
+              {% if member.email %}<a href="mailto:{{ member.email }}">{{ member.email }}</a>{% endif %}
+              <p>{{ member.description }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if country.former_members %}
+      <section>
+        <h2>Former members of the society</h2>
+        <table>
+          <thead><tr><th>Name</th><th>Position</th><th>Affiliation</th><th>Email</th><th>Appointed in</th></tr></thead>
+          <tbody>
+            {% for member in country.former_members %}
+              <tr>
+                <td>{{ member.name }}</td>
+                <td>{{ member.role }}</td>
+                <td>{{ member.affiliation }}</td>
+                <td>{% if member.email %}<a href="mailto:{{ member.email }}">{{ member.email }}</a>{% endif %}</td>
+                <td>{{ member.appointed_start }} until {{ member.appointed_end }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    {% endif %}
+
+    {% if country.events %}
+      <section id="eventsList">
+        <h2>Events organized by NOC {{ country.name }}</h2>
+        <div class="event-grid">
+          {% for event in country.events %}{% include "content/includes/event.html" with event=event %}{% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if country.website or country.email or country.facebook or country.instagram %}
+      <section>
+        <h2>Contact NOC {{ country.name }} through</h2>
+        <ul class="contact-links">
+          {% if country.website %}<li><a href="{{ country.website }}" target="_blank" rel="noopener noreferrer">{{ country.website }}</a></li>{% endif %}
+          {% if country.email %}<li><a href="mailto:{{ country.email }}">{{ country.email }}</a></li>{% endif %}
+          {% if country.facebook %}<li><a href="{{ country.facebook }}" target="_blank" rel="noopener noreferrer">Facebook</a></li>{% endif %}
+          {% if country.instagram %}<li><a href="{{ country.instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a></li>{% endif %}
+        </ul>
+      </section>
+    {% endif %}
+  </div>
+{% endblock %}

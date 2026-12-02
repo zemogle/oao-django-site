@@ -1,0 +1,14 @@
+<section class="group-cards">
+  {% if value.heading %}<h2>{{ value.heading }}</h2>{% endif %}
+  {% if value.text %}<div class="prose">{{ value.text }}</div>{% endif %}
+  <div class="group-cards__grid">
+    {% for group in value.groups %}
+      <article class="group-card">
+        {% if group.image %}<img src="{{ group.image.file.url }}" alt="">{% endif %}
+        <h3>{{ group.name }}</h3>
+        <div class="prose">{{ group.description }}</div>
+        {% if group.apply_url %}<a class="button" href="{{ group.apply_url }}">Apply</a>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>

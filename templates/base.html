@@ -1,0 +1,85 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% if page.seo_title %}{{ page.seo_title }}{% elif page and page.title != site_name %}{{ page.title }} | {% endif %}{{ site_name }}{% endblock %}</title>
+  {% if page.search_description %}<meta name="description" content="{{ page.search_description }}">{% endif %}
+  {% if site_settings.logo %}<link rel="icon" href="{{ site_settings.logo.file.url }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'content/css/site.css' %}">
+</head>
+<body class="antialiased">
+  <header class="site-header">
+    <a href="/" class="site-logo">
+      {% if site_settings.logo %}<img src="{{ site_settings.logo.file.url }}" alt="Office for Astronomy Outreach" width="65" height="65">{% else %}Office for Astronomy Outreach{% endif %}
+    </a>
+    <nav aria-label="Main navigation">
+      <ul>
+        {% for item in main_navigation.items %}
+          <li>
+            {% if item.value.link.href %}<a href="{{ item.value.link.href }}">{{ item.value.label }}</a>{% else %}<span>{{ item.value.label }}</span>{% endif %}
+            {% if item.value.children %}
+              <ul>
+                {% for child in item.value.children %}
+                  <li>
+                    {% if child.link.href %}<a href="{{ child.link.href }}">{{ child.label }}</a>{% else %}<span>{{ child.label }}</span>{% endif %}
+                    {% if child.sub_links %}
+                      <ul>
+                        {% for link in child.sub_links %}<li><a href="{{ link.href }}">{{ link.label }}</a></li>{% endfor %}
+                      </ul>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    {% if site_settings %}
+      <section>
+        {% if site_settings.footer_logo %}<img src="{{ site_settings.footer_logo.file.url }}" alt="Office for Astronomy Outreach logo" width="150" height="150">{% endif %}
+        <h2>{{ site_settings.footer_about_heading }}</h2>
+        <p>{{ site_settings.footer_about_text }}</p>
+        <address>{{ site_settings.footer_address }}</address>
+        {% if site_settings.footer_email %}<a href="mailto:{{ site_settings.footer_email.email }}">{{ site_settings.footer_email.email }}</a>{% endif %}
+        <ul class="social-links" aria-label="Social media">
+          {% for social in site_settings.social_links %}
+            <li><a href="{{ social.value.url }}" target="_blank" rel="noopener noreferrer">{{ social.value.network|title }}</a></li>
+          {% endfor %}
+        </ul>
+        <ul class="partner-logos">
+          {% for logo in site_settings.footer_partner_logos %}
+            <li>
+              {% if logo.value.link.href %}<a href="{{ logo.value.link.href }}" target="{{ logo.value.link.target }}" rel="noopener noreferrer">{% endif %}
+              <img src="{{ logo.value.image.file.url }}" alt="{{ logo.value.alt_text }}">
+              {% if logo.value.link.href %}</a>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% for group in site_settings.footer_link_groups %}
+        <section>
+          <h2>{{ group.value.title }}</h2>
+          <ul>
+            {% for link in group.value.links %}
+              <li><a href="{{ link.href }}" target="{{ link.target }}">{{ link.label }}</a></li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+      <p class="copyright">&copy; {% now "Y" %} {{ site_settings.copyright_text }}</p>
+    {% endif %}
+  </footer>
+</body>
+</html>
